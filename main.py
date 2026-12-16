@@ -39,5 +39,5 @@ if __name__ == "__main__":
     delete(4)
     print(len(load_all()))
 
-    console.warning_message("Warning: Saved to copyboard will be only last password!")
-    console.output(password, final_valid_data)
+    warning_message("Warning: Saved to copyboard will be only last password!")
+    output(password, final_valid_data)
