@@ -1,12 +1,10 @@
 from generator import generate_passwords, creating_alphabet
 from ui import *
-from validate import Validator
+from validate import *
 import crypto
 from Storage import *
 
 if __name__ == "__main__":
-    valid = Validator()
-
     key = load_key("key")
 
     if not key:
@@ -25,8 +23,8 @@ if __name__ == "__main__":
             "save_in_copyboard" : input_str("Do you want save in copyboard?(Y/N)")}
 
 
-    first_valid_data = valid.validating(config)
-    final_valid_data = valid.validate_length_vs_requirements(first_valid_data)
+    first_valid_data = validating(config)
+    final_valid_data = validate_length_vs_requirements(first_valid_data)
 
     alphabet = creating_alphabet(final_valid_data)
     password = generate_passwords(final_valid_data, alphabet)

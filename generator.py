@@ -1,6 +1,6 @@
 import string
 import secrets
-
+#добавити в readme цю штуку про цей txt файл який я використовую
 
 def generate_passwords(config: dict, alphabet: str) -> list[str]:
     active: list = []
@@ -82,3 +82,6 @@ def creating_alphabet(config: dict) -> str:
         raise ValueError("Alphabet is empty!")
 
     return alphabet
+
+def create_passphrase():
+    pass
