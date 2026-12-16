@@ -1,6 +1,5 @@
 import json
 
-
 def save(password: list[bytes]) -> None:
     with open('password.json', 'w') as f:
         json.dump(password, f)

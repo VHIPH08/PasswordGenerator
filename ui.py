@@ -1,8 +1,18 @@
 import pyperclip
 import pathlib
 
+SEPARATORS = {
+    "1": "-",
+    "2": "_",
+    "3": ".",
+    "4": " ",
+    "5": "",  # no separator
+}
+
+MAX_SEPARATOR_LEN = 3
+
 def input_str(text:str) -> str:
-    text_input = input(text)
+    text_input = input(text + " ")
     return text_input
 
 def output(passwords: list[str], config: dict) -> None:
@@ -24,3 +34,29 @@ def load_key(name_of_file: str) -> bytes:
 def save_key(name_of_file:str, key:bytes) -> None:
     path_to_file = pathlib.Path(name_of_file)
     path_to_file.write_bytes(key)
+
+def load_words() -> list[str]:
+    with open("data/eff_large_wordlist.txt") as f:
+        return [line.split()[-1] for line in f if line.strip()]
+
+def output_passphrases(passphrase: str, entropy: float) -> None:
+    print("Your passphrase(s): ", passphrase + " " + "Entropy of it:" + str(entropy))
+
+def ask_separator() -> str:
+    print("Choose a separator:")
+    print("  1) -   2) _   3) .   4) space   5) none   6) custom")
+    while True:
+        choice = input("Your choice: ").strip()
+        if choice in SEPARATORS:
+            return SEPARATORS[choice]
+        if choice == "6":
+            return ask_custom_separator()
+        print("Please enter a number from 1 to 6.")
+
+def ask_custom_separator() -> str:
+    while True:
+        # don't strip(): the user may want a space
+        sep = input(f"Enter a separator (up to {MAX_SEPARATOR_LEN} characters): ")
+        if len(sep) <= MAX_SEPARATOR_LEN and sep.isprintable():
+            return sep
+        print("Too long or contains invalid characters.")

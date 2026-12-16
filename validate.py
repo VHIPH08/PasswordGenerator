@@ -54,3 +54,36 @@ def validate_length_vs_requirements(config: dict) -> dict:
         config["howlong"] = required_count
 
     return config
+
+def validate_parse_mode(choice: str) -> str:
+    PASSWORD_INPUTS = ("password", "pass", "pw", "pwd", "p", "1", "random", "chars", "characters")
+    PASSPHRASE_INPUTS = ("passphrase", "phrase", "pp", "words", "word", "w", "2", "diceware", "sentence")
+
+    while True:
+        if choice.strip().lower() in PASSWORD_INPUTS:
+            return "password"
+
+        if choice.strip().lower() in PASSPHRASE_INPUTS:
+            return "passphrase"
+
+        choice = input("Please input 1 or 2. 1 stands for password, 2 for passphrase. ")
+
+def validate_how_long(inputs: str) -> int:
+    while True:
+        if inputs.isdigit():
+            if int(inputs) > 0:
+                return int(inputs)
+            else:
+                inputs = input("Please enter a number bigger than 0!")
+        else:
+            inputs = input("Please enter a valid number!")
+
+def valdidate_how_much(inputs: str) -> int:
+    while True:
+        if inputs.isdigit():
+            if int(inputs) > 0:
+                return int(inputs)
+            else:
+                inputs = input("Please enter a number bigger than 0!")
+        else:
+            inputs = input("Please enter a valid number!")

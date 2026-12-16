@@ -1,4 +1,5 @@
 from cryptography.fernet import Fernet
+import math
 
 class Cipher:
     def __init__(self, key:bytes) -> None:
@@ -30,3 +31,8 @@ class Cipher:
 
         return decrypted_password
 
+def passphrase_entropy(word_count: int) -> float:
+    return word_count * math.log2(7776)
+
+def password_entropy(length: int, alphabet_size: int, separator) -> float:
+    return length * math.log2(alphabet_size)
