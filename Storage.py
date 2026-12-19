@@ -1,9 +1,8 @@
 import json
 
-def save(password: list[bytes]) -> None:
+def save(passwords: list[bytes]) -> None:
     with open('password.json', 'w') as f:
-        json.dump(password, f)
-
+        json.dump(passwords, f)
 
 def load_all() -> list[str]:
     try:
@@ -15,11 +14,9 @@ def load_all() -> list[str]:
         print("File not found.")
         return []
 
-
 def delete_all() -> None:
     with open("password.json", 'w') as f:
-        json.dump([], f) 
-
+        json.dump([], f)
 
 def delete(index: int) -> None:
     data = load_all()
@@ -27,8 +24,4 @@ def delete(index: int) -> None:
         print("Index out of range.")
     else:
         data.pop(index)
-        save(data)
-
-
-
-
+        save()

@@ -1,5 +1,6 @@
 import pyperclip
 import pathlib
+from validate import *
 
 SEPARATORS = {
     "1": "-",
@@ -11,9 +12,34 @@ SEPARATORS = {
 
 MAX_SEPARATOR_LEN = 3
 
-def input_str(text:str) -> str:
-    text_input = input(text + " ")
-    return text_input
+def input_yes_or_no(text: str, default: bool = True) -> bool:
+    while True:
+        boolean_input = input(text).strip().lower()
+        validated_boolean = validate_boolean(boolean_input, default)
+        if isinstance(validated_boolean, bool):
+            return validated_boolean
+
+        if not validated_boolean:
+            return default
+
+def input_integer(text: str, default: int = 0, min_value: int = 1) -> int:
+    while True:
+        integer = input(text + " ").strip().lower()
+        validated_integer = validate_integer(integer, default, min_value)
+        if isinstance(validated_integer, str):
+            print(validated_integer)
+            continue
+
+        return validated_integer
+
+def input_parse_mode(text: str, default: str = "password") -> str:
+    while True:
+        choice = input(text + " ").strip().lower()
+        validated_parse_mode = validate_parse_mode(choice)
+        if not validated_parse_mode:
+            return default
+
+        return validated_parse_mode
 
 def output(passwords: list[str], config: dict) -> None:
     if config["save_in_copyboard"]:
