@@ -46,8 +46,8 @@ if __name__ == "__main__":
     if parse_mode == "passphrase":
         words = load_words()
         warning_message("Optimal amount of words in your passphrase starting from 6.")
-        how_long = input_integer("How many words you want to be in your passphrase?(Default is 1)")
-        how_much = input_integer("How many passphrases you want?(Default is 1)")
+        how_long = input_integer("How many words you want to be in your passphrase?(Default is 1)", default=1)
+        how_much = input_integer("How many passphrases you want?(Default is 1)", default=1)
         separator = ask_separator()
 
 
