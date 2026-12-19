@@ -84,4 +84,4 @@ def creating_alphabet(config: dict) -> str:
     return alphabet
 
 def create_passphrase(words: list[str], how_long: int, how_much: int, separator: str) -> list[str]:
-    return [f"{separator}".join([secrets.choice(words) for _ in range(0, how_long)]) for _ in range(0,how_much)]
+    return [f"{separator}".join([secrets.choice(words) for _ in range(0, how_long)]) for _ in range(0, how_much)]

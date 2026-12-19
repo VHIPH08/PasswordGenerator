@@ -1,5 +1,6 @@
 import pyperclip
 import pathlib
+from time import sleep
 from validate import *
 
 SEPARATORS = {
@@ -46,7 +47,9 @@ def output(passwords: list[str], config: dict) -> None:
         pyperclip.copy(passwords[-1])
 
     print(f"Your password(s): {passwords}")
-
+    print("Your clipboard will be cleared after 60 seconds.")
+    sleep(60)
+    pyperclip.copy("")
 def warning_message(string: str) -> None:
     print(string)
 
